@@ -1,0 +1,80 @@
+{
+  "default_role": "fast",
+  "fallback_role": "fallback",
+  "ram_check_mode": "available_or_total",
+  "roles": {
+    "fast": {
+      "model": "llama3.2:3b",
+      "description": "Otak utama harian untuk percakapan cepat, ringkasan, perencanaan, dan Q&A umum.",
+      "min_ram_gb": 4.0,
+      "priority": 1,
+      "temperature": 0.4,
+      "num_ctx": 4096,
+      "keywords": [
+        "ringkas",
+        "rangkum",
+        "jelaskan",
+        "ide",
+        "rencana",
+        "jadwal",
+        "catat",
+        "halo",
+        "status",
+        "terjemahkan",
+        "ringkasan",
+        "poin"
+      ]
+    },
+    "coder": {
+      "model": "qwen2.5-coder:7b",
+      "description": "Otak teknis spesialis pemrograman, debugging, SQL, skrip sistem, dan arsitektur kode.",
+      "min_ram_gb": 8.0,
+      "priority": 2,
+      "temperature": 0.2,
+      "num_ctx": 8192,
+      "keywords": [
+        "kode",
+        "code",
+        "coding",
+        "python",
+        "javascript",
+        "typescript",
+        "sql",
+        "sqlite",
+        "bug",
+        "debug",
+        "error",
+        "traceback",
+        "exception",
+        "refactor",
+        "script",
+        "skrip",
+        "batch",
+        "powershell",
+        "bash",
+        "git",
+        "api",
+        "json",
+        "regex",
+        "fungsi",
+        "function",
+        "class",
+        "algoritma",
+        "compile",
+        "docker",
+        "html",
+        "css",
+        "```"
+      ]
+    },
+    "fallback": {
+      "model": "qwen2.5:1.5b",
+      "description": "Otak cadangan super ringan saat RAM terbatas atau model utama belum terpasang/error.",
+      "min_ram_gb": 2.0,
+      "priority": 0,
+      "temperature": 0.3,
+      "num_ctx": 2048,
+      "keywords": []
+    }
+  }
+}

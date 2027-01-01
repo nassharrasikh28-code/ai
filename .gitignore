@@ -1,0 +1,38 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Portable local Ollama model weights (keep directory via .gitkeep)
+models/*
+!models/.gitkeep
+
+# Local SQLite database, WAL/SHM locks, and backups
+memory/*.db
+memory/*.db-wal
+memory/*.db-shm
+memory/*.sqlite
+memory/*.sqlite3
+memory/backups/*
+!memory/backups/.gitkeep
+
+# Runtime logs (keep directory via .gitkeep)
+logs/*
+!logs/.gitkeep
+
+# Python artifacts & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+ENV/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
